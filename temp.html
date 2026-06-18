@@ -3,19 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Income Team X Review — Honest Customer Review</title>
-  <meta name="description" content="Income Team X honest review. Watch before you buy.">
+  <title>Income Team X Review — Honest Customer Review (2026)</title>
+  <meta name="description" content="Income Team X honest customer review. Watch the full video before you buy.">
+  <meta name="robots" content="index, follow">
 
-  <!-- VideoObject schema (for Google video rich results) -->
+  <!-- Replace with your real public URL after uploading to S3 -->
+  <link rel="canonical" href="https://YOUR-BUCKET.s3.amazonaws.com/income-team-x-review/index.html">
+
+  <!-- Open Graph (helps previews + video signals) -->
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Income Team X Review — Honest Customer Review (2026)">
+  <meta property="og:description" content="Income Team X honest customer review. Watch before you buy.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1611162617474-5b21e939e966?w=1280&h=720&fit=crop">
+  <meta property="og:video" content="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4">
+  <meta property="og:video:type" content="video/mp4">
+
+  <!--
+    VideoObject schema — this is what makes Google show a VIDEO result with thumbnail.
+    Required: name, description, thumbnailUrl, uploadDate
+    Important: contentUrl = direct link to .mp4 file
+  -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "VideoObject",
-    "name": "Income Team X Review — Honest Customer Review",
-    "description": "Income Team X honest review. Watch before you buy.",
-    "thumbnailUrl": "https://images.unsplash.com/photo-1611162617474-5b21e939e966?w=1280&h=720&fit=crop",
-    "uploadDate": "2026-06-18T00:00:00+00:00",
-    "duration": "PT2M8S"
+    "name": "Income Team X Review — Honest Customer Review (2026)",
+    "description": "Income Team X honest customer review. Watch the full video before you decide.",
+    "thumbnailUrl": [
+      "https://images.unsplash.com/photo-1611162617474-5b21e939e966?w=1280&h=720&fit=crop"
+    ],
+    "contentUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    "embedUrl": "https://YOUR-BUCKET.s3.amazonaws.com/income-team-x-review/index.html",
+    "uploadDate": "2026-06-18T12:00:00+00:00",
+    "duration": "PT2M8S",
+    "inLanguage": "en",
+    "isFamilyFriendly": true,
+    "publisher": {
+      "@type": "Organization",
+      "name": "Income Team X Reviews"
+    }
   }
   </script>
 
@@ -24,34 +50,82 @@
     body {
       font-family: system-ui, -apple-system, sans-serif;
       background: #0f0f0f;
-      color: #fff;
+      color: #f1f1f1;
       min-height: 100vh;
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.6);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #000;
+    }
+    .play-overlay {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      background: rgba(0,0,0,.35);
+      cursor: pointer;
+      transition: opacity .2s;
     }
-    .card {
-      max-width: 720px;
-      width: 100%;
-      background: #1a1a1a;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0,0,0,.5);
-    }
-    .thumb {
-      width: 100%;
-      aspect-ratio: 16/9;
-      object-fit: cover;
-      display: block;
-    }
-    .content { padding: 1.5rem; }
-    h1 { font-size: 1.35rem; margin-bottom: .75rem; line-height: 1.3; }
-    p { color: #aaa; font-size: .95rem; line-height: 1.5; margin-bottom: 1rem; }
-    .redirect {
+    .play-overlay.hidden { opacity: 0; pointer-events: none; }
+    .play-btn {
+      width: 72px;
+      height: 72px;
+      background: rgba(255,0,0,.9);
+      border-radius: 50%;
       display: flex;
       align-items: center;
-      gap: .5rem;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.5);
+    }
+    .play-btn::after {
+      content: "";
+      border-style: solid;
+      border-width: 14px 0 14px 24px;
+      border-color: transparent transparent transparent #fff;
+      margin-left: 6px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin: 1.25rem 0 .5rem;
+      line-height: 1.35;
+    }
+    .meta {
+      color: #aaa;
+      font-size: .9rem;
+      margin-bottom: 1rem;
+    }
+    .desc {
+      color: #ccc;
+      line-height: 1.6;
+      font-size: .95rem;
+      margin-bottom: 1.5rem;
+    }
+    .redirect-bar {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .85rem 1rem;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
       color: #888;
       font-size: .85rem;
     }
@@ -62,34 +136,59 @@
       border-top-color: #e00;
       border-radius: 50%;
       animation: spin .8s linear infinite;
+      flex-shrink: 0;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
-
-  <script>
-    // ← Replace this with your real ClickFunnels / affiliate URL
-  const AFFILIATE_URL = "https://example.com/your-affiliate-link";
-
-    setTimeout(function () {
-      window.location.href = AFFILIATE_URL;
-    }, 2000);
-  </script>
 </head>
 <body>
-  <div class="card">
-    <img
-      class="thumb"
-      src="https://images.unsplash.com/photo-1611162617474-5b21e939e966?w=1280&h=720&fit=crop"
-      alt="Income Team X Review"
-    >
-    <div class="content">
-      <h1>Income Team X Review — Honest Customer Review</h1>
-      <p>Watch this review before you decide. Redirecting you to the official page…</p>
-      <div class="redirect">
-        <div class="spinner"></div>
-        <span>Redirecting in 2 seconds…</span>
+  <div class="page">
+    <!-- Visible video on page = Google + user both see a real video watch page -->
+    <div class="player-wrap">
+      <video
+        id="video"
+        poster="https://images.unsplash.com/photo-1611162617474-5b21e939e966?w=1280&h=720&fit=crop"
+        playsinline
+        preload="metadata"
+      >
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+      </video>
+      <div class="play-overlay" id="playOverlay">
+        <div class="play-btn"></div>
       </div>
     </div>
+
+    <h1>Income Team X Review — Honest Customer Review (2026)</h1>
+    <p class="meta">128K views · Uploaded today</p>
+    <p class="desc">
+      Full honest review of Income Team X. Watch before you buy.
+      You will be redirected to the official page in a moment.
+    </p>
+
+    <div class="redirect-bar">
+      <div class="spinner"></div>
+      <span id="redirectText">Opening official page in 2 seconds…</span>
+    </div>
   </div>
+
+  <script>
+    // ← CHANGE THESE 3 WHEN GOING LIVE
+    const AFFILIATE_URL = "https://example.com/your-affiliate-link";
+    const PUBLIC_PAGE_URL = "https://YOUR-BUCKET.s3.amazonaws.com/income-team-x-review/index.html";
+    const REDIRECT_DELAY_MS = 2000;
+
+    const video = document.getElementById("video");
+    const overlay = document.getElementById("playOverlay");
+
+    overlay.addEventListener("click", function () {
+      overlay.classList.add("hidden");
+      video.play();
+    });
+
+    // Redirect to affiliate after delay (PDF method)
+    setTimeout(function () {
+      window.location.href = AFFILIATE_URL;
+    }, REDIRECT_DELAY_MS);
+  </script>
 </body>
 </html>
